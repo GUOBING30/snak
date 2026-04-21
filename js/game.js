@@ -269,6 +269,5 @@ export class Game {
 }
 
 // 初始化游戏
-document.addEventListener('DOMContentLoaded', () => {
-    const game = new Game();
-});
+// ES6模块使用defer加载，直接执行即可
+const game = new Game();
