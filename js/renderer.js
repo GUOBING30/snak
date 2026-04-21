@@ -193,9 +193,27 @@ export class Renderer {
      */
     _drawRoundedRect(x, y, width, height, radius, color) {
         this.ctx.fillStyle = color;
-        this.ctx.beginPath();
-        this.ctx.roundRect(x, y, width, height, radius);
-        this.ctx.fill();
+
+        // 使用polyfill以支持旧浏览器
+        if (this.ctx.roundRect) {
+            this.ctx.beginPath();
+            this.ctx.roundRect(x, y, width, height, radius);
+            this.ctx.fill();
+        } else {
+            // 手动绘制圆角矩形（兼容旧浏览器）
+            this.ctx.beginPath();
+            this.ctx.moveTo(x + radius, y);
+            this.ctx.lineTo(x + width - radius, y);
+            this.ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            this.ctx.lineTo(x + width, y + height - radius);
+            this.ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            this.ctx.lineTo(x + radius, y + height);
+            this.ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            this.ctx.lineTo(x, y + radius);
+            this.ctx.quadraticCurveTo(x, y, x + radius, y);
+            this.ctx.closePath();
+            this.ctx.fill();
+        }
     }
 
     /**
