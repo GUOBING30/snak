@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏 - Snake Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="game-header">
+            <div class="score-display">
+                <div class="score-item">
+                    <span class="score-label">分数</span>
+                    <span class="score-value" id="currentScore">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">最高分</span>
+                    <span class="score-value" id="highScore">0</span>
+                </div>
+            </div>
+            <button class="btn btn-pause" id="pauseBtn" aria-label="暂停游戏">
+                <span class="icon">⏸</span>
+            </button>
+        </header>
+
+        <main class="game-container">
+            <canvas id="gameCanvas"></canvas>
+            <div class="overlay" id="overlay">
+                <div class="overlay-content">
+                    <h1 class="title" id="overlayTitle">贪吃蛇</h1>
+                    <p class="subtitle" id="overlayMessage">按开始按钮开始游戏</p>
+                    <button class="btn btn-primary btn-large" id="startBtn">开始游戏</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-controls">
+            <div class="difficulty-selector">
+                <span class="difficulty-label">难度:</span>
+                <button class="btn btn-difficulty" data-difficulty="easy">简单</button>
+                <button class="btn btn-difficulty active" data-difficulty="medium">中等</button>
+                <button class="btn btn-difficulty" data-difficulty="hard">困难</button>
+            </div>
+            <div class="sound-toggle">
+                <button class="btn btn-icon" id="soundBtn" aria-label="切换音效">
+                    <span class="icon" id="soundIcon">🔊</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/food.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
