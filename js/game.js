@@ -10,10 +10,20 @@ import { AudioManager } from './audio.js';
 export class Game {
     constructor() {
         this.canvas = document.getElementById('gameCanvas');
-        this.renderer = new Renderer(this.canvas);
-        this.snake = new Snake();
-        this.food = new Food();
-        this.audio = new AudioManager();
+        if (!this.canvas) {
+            console.error('Canvas element not found!');
+            return;
+        }
+
+        try {
+            this.renderer = new Renderer(this.canvas);
+            this.snake = new Snake();
+            this.food = new Food();
+            this.audio = new AudioManager();
+        } catch (e) {
+            console.error('Initialization error:', e);
+            return;
+        }
 
         this.state = {
             status: 'ready',
@@ -28,6 +38,8 @@ export class Game {
         this._initUI();
         this._bindEvents();
         this._updateUI();
+
+        console.log('Game initialized successfully!');
     }
 
     /**
